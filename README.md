@@ -79,7 +79,7 @@ CREATE DATABASE zk_admission DEFAULT CHARACTER SET utf8mb4;
 - [x] ER 图与数据库设计（docs/02 + sql/schema.sql）
 - [x] 小数据集与逐轮人工推演（docs/03，预测试标准答案）
 - [x] 后端 Maven 骨架 + 引擎接口/DTO/梯度表 + 处理器桩
-- [ ] 投档引擎核心逻辑实现 + 单元测试（桩已就位，技术负责人填充）
+- [x] 投档引擎核心逻辑实现 + 单元测试（24 用例，含小数据集全流程对照 docs/03）
 - [ ] CRUD 与数据导入
 - [ ] 查询、统计与导出
 - [ ] 前端页面
