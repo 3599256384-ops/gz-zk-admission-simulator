@@ -37,6 +37,26 @@ CREATE DATABASE zk_admission DEFAULT CHARACTER SET utf8mb4;
 -- mysql -u root -p zk_admission < ../sql/schema.sql
 ```
 
+## 本地开发（IDEA）
+
+1. 环境：JDK 21、Maven（IDEA 自带亦可）、MySQL 8
+2. 打开工程：IDEA → File → Open → 选择 `backend` 目录（**不是项目根目录**），等待 Maven 依赖自动导入
+3. 初始化数据库：`CREATE DATABASE zk_admission DEFAULT CHARACTER SET utf8mb4;`，再依次执行 `sql/schema.sql`、`sql/seed-small.sql`
+4. 跑测试：`backend/src/test/java` → 右键 Run All Tests（引擎是纯 Java 模块，测试不需要 MySQL 和 Spring 环境）
+5. 启动应用：运行 `ZkAdmissionApplication`，默认端口 8080
+6. 本地 MySQL 密码不要写进 application.yml，用环境变量 `MYSQL_PASSWORD` 注入（仓库是公开的）
+
+### 引擎包结构（backend/src/main/java/com/gzhu/zkadmission/engine）
+
+| 包 | 职责 |
+| --- | --- |
+| `engine` | 引擎入口（AdmissionEngine 接口 / DefaultAdmissionEngine 实现）、运行上下文与结果、梯度表工具、批间共享状态 |
+| `engine/model` | 快照输入与结果输出，全部为 Java record（不可变） |
+| `engine/validator` | 运行前校验 V1-V10 |
+| `engine/batch` | 第一/二/三四批投档处理器 |
+
+引擎**禁止依赖 Spring 和数据库**：输入是内存快照、输出是结果列表，JUnit 直接测试。
+
 ## 分工（贡献占比）
 
 | 成员 | 占比 | 模块 |
@@ -58,7 +78,8 @@ CREATE DATABASE zk_admission DEFAULT CHARACTER SET utf8mb4;
 - [x] 任务书规则梳理（docs/01）
 - [x] ER 图与数据库设计（docs/02 + sql/schema.sql）
 - [x] 小数据集与逐轮人工推演（docs/03，预测试标准答案）
-- [ ] 投档引擎实现 + 单元测试
+- [x] 后端 Maven 骨架 + 引擎接口/DTO/梯度表 + 处理器桩
+- [ ] 投档引擎核心逻辑实现 + 单元测试（桩已就位，技术负责人填充）
 - [ ] CRUD 与数据导入
 - [ ] 查询、统计与导出
 - [ ] 前端页面

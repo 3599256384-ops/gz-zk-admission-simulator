@@ -1,0 +1,21 @@
+# 应用配置文件（YAML 格式：缩进表示层级，冒号后必须有空格）
+spring:
+  application:
+    name: zk-admission
+  datasource:
+    # 数据库连接：库名 zk_admission，utf8mb4 防止中文乱码，时区设为上海
+    url: jdbc:mysql://localhost:3306/zk_admission?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=Asia/Shanghai
+    username: root
+    # 密码用环境变量注入，默认 123456：仓库是公开的，禁止把真实密码写进本文件
+    password: ${MYSQL_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+server:
+  port: 8080
+
+mybatis-plus:
+  configuration:
+    # 下划线转驼峰：数据库列 junior_school_id -> Java 字段 juniorSchoolId
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
