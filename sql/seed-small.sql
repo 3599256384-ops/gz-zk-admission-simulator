@@ -74,7 +74,7 @@ INSERT INTO self_enroll_qualification (year, student_id, high_school_id, status,
   (2026,  3, 1, 'qualified', 1),  -- S03 排名1，705 过线 → 录取
   (2026,  8, 1, 'qualified', 2),  -- S08 排名2，680 不过线 → 跳过
   (2026, 12, 1, 'qualified', 3),  -- S12 排名3，715 过线 → 录取
-  (2026, 11, 1, 'qualified', 4);  -- S11 排名4，650 不过线 → 跳过
+  (2026, 11, 1, 'qualified', 4);  -- S11 排名4，680 不过线 → 跳过
   -- 注意：S10（720）填报 HF 第一批志愿但不在本名单 → NOT_QUALIFIED
 
 -- ---------------------------------------------------------------------
