@@ -51,6 +51,12 @@
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
+        <!-- Lombok，@Data 等注解 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
         <!-- 测试：JUnit 5 + AssertJ + Mockito 等 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
